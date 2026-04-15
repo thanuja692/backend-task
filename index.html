@@ -1,0 +1,7 @@
+app.get('/api/admin', verifyToken, (req, res) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).send("Access denied");
+  }
+
+  res.send("Welcome Admin");
+});
